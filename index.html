@@ -1,250 +1,723 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anatomy-Grounded Synthetic Coronary Angiography for Geometry-Informed Multi-View Matching (MICCAI 2026)</title>
-<meta name="description" content="Official project page for the MICCAI 2026 paper: anatomy-grounded synthetic coronary angiography (DRR) and GIMM, a geometry-informed multi-view correspondence matcher.">
-<style>
-  :root{
-    --ground:#f5f6f8; --surface:#ffffff; --ink:#14181d; --muted:#59636e;
-    --line:#e2e6ea; --slate:#283449; --accent:#9d1f23; --accent-weak:#f3e4e4;
-    --serif:"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,Palatino,"Book Antiqua",Georgia,serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Menlo,Consolas,monospace;
-    --col:62rem;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--ground); color:var(--ink);
-    font-family:var(--sans); font-size:17px; line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--col); margin:0 auto; padding:0 1.5rem}
-  a{color:var(--accent); text-decoration:none}
-  a:hover{text-decoration:underline; text-underline-offset:2px}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
-  h1,h2,h3{font-family:var(--serif); font-weight:600; text-wrap:balance; letter-spacing:-.01em}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anatomy-Grounded Synthetic Coronary Angiography for Geometry-Informed Multi-View Matching (MICCAI 2026)</title>
+  <meta name="description"
+    content="Official project page for the MICCAI 2026 paper: anatomy-grounded synthetic coronary angiography (DRR) and GIMM, a geometry-informed multi-view correspondence matcher.">
+  <style>
+    :root {
+      --ground: #f5f6f8;
+      --surface: #ffffff;
+      --ink: #14181d;
+      --muted: #59636e;
+      --line: #e2e6ea;
+      --slate: #283449;
+      --accent: #9d1f23;
+      --accent-weak: #f3e4e4;
+      --serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+      --col: 62rem;
+    }
 
-  /* hero */
-  header.hero{padding:4.5rem 0 2.5rem; text-align:center; border-bottom:1px solid var(--line); background:
-    linear-gradient(180deg,#fbfbfc, var(--ground));}
-  .eyebrow{font-family:var(--sans); font-size:.78rem; font-weight:600; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--accent); margin:0 0 1rem}
-  h1.title{font-size:clamp(1.9rem,4.4vw,3rem); line-height:1.12; margin:0 auto; max-width:18ch}
-  .authors{margin:1.4rem auto .25rem; max-width:44rem; font-size:1.08rem}
-  .authors a{color:var(--ink); font-weight:600}
-  .authors .sep{color:var(--muted); padding:0 .15rem}
-  .affil{color:var(--muted); font-size:.95rem; margin:.1rem 0 0}
-  .eq{color:var(--muted); font-size:.85rem; margin:.55rem 0 0}
-  sup.star{color:var(--accent)}
-  .authors sup{font-size:.58em; font-weight:400; color:var(--muted); letter-spacing:.03em}
-  .affils{margin:.7rem auto 0; max-width:52rem; font-size:.85rem; color:var(--muted); line-height:1.55}
-  .affils .inst{display:block; margin:.12rem 0}
-  .affils sup{color:var(--accent); font-weight:600; padding-right:.15em}
-  .notes{margin:.8rem auto 0; max-width:52rem; font-size:.82rem; color:var(--muted)}
-  .notes a{color:var(--muted); text-decoration:underline}
-  .card ul{margin:.1rem 0 0; padding-left:1.15rem; color:var(--muted); font-size:.95rem}
-  .card li{margin:.32rem 0}
-  .disc{max-width:46rem; margin:0 auto 1rem; font-size:.82rem; line-height:1.6}
+    * {
+      box-sizing: border-box
+    }
 
-  .links{display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin:1.8rem 0 .4rem}
-  .btn{display:inline-flex; align-items:center; gap:.5rem; font-family:var(--sans);
-    font-size:.93rem; font-weight:600; padding:.55rem 1rem; border-radius:999px;
-    border:1px solid var(--slate); color:#fff; background:var(--slate)}
-  .btn:hover{background:#1c2636; text-decoration:none}
-  .btn .ic{width:16px; height:16px; display:block; flex:none}
-  .btn.soon{background:transparent; color:var(--muted); border-color:var(--line); cursor:default}
-  .btn.soon:hover{background:transparent}
+    html {
+      -webkit-text-size-adjust: 100%
+    }
 
-  /* hero figure */
-  figure.fig{margin:2.6rem auto 0; max-width:58rem}
-  figure.fig svg,figure.fig img{width:100%; height:auto; display:block}
-  figure.fig img{border:1px solid var(--line); border-radius:10px; background:#fff}
-  figure.inline{margin:1.6rem 0 .3rem}
-  figure.inline img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; background:#fff}
-  figure.inline figcaption{font-size:.86rem; color:var(--muted); margin-top:.65rem; text-wrap:balance}
-  figcaption{font-size:.86rem; color:var(--muted); margin-top:.7rem; text-align:center; text-wrap:balance}
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* sections */
-  main{padding:1rem 0 1rem}
-  section{padding:2.6rem 0; border-bottom:1px solid var(--line)}
-  section:last-of-type{border-bottom:0}
-  h2.sec{font-size:1.5rem; margin:0 0 1.1rem; display:flex; align-items:baseline; gap:.6rem}
-  h2.sec::before{content:""; width:.55rem; height:1.05rem; background:var(--accent);
-    border-radius:1px; display:inline-block; transform:translateY(1px)}
-  p{margin:0 0 1rem; max-width:64ch}
-  .lead{font-size:1.06rem}
+    .wrap {
+      max-width: var(--col);
+      margin: 0 auto;
+      padding: 0 1.5rem
+    }
 
-  /* method cards */
-  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1rem; margin-top:.5rem}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.25rem}
-  .card h3{font-size:1.08rem; margin:.1rem 0 .5rem}
-  .card p{font-size:.95rem; color:var(--muted); margin:0; max-width:none}
-  .kicker{font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--accent); margin:0 0 .55rem}
+    a {
+      color: var(--accent);
+      text-decoration: none
+    }
 
-  /* results table */
-  .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
-  table{border-collapse:collapse; width:100%; font-size:.95rem; font-variant-numeric:tabular-nums}
-  caption{caption-side:bottom; font-size:.84rem; color:var(--muted); text-align:left; padding:.7rem 1rem}
-  th,td{padding:.7rem 1.1rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
-  th:first-child,td:first-child{text-align:left}
-  thead th{font-family:var(--sans); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--muted); font-weight:600; background:#fafbfc}
-  tbody tr:last-child td{border-bottom:0}
-  thead th.grp{text-align:center; color:var(--accent); font-weight:700; border-bottom:1px solid var(--line)}
-  thead tr.sub th{text-align:right}
-  thead th .dir{font-weight:400; color:#9aa3ad; font-size:.9em}
-  .gsep{border-left:1px solid var(--line)}
-  td.best{font-weight:700; color:var(--ink)}
-  tbody tr.ours{background:var(--accent-weak)}
-  tbody tr.ours td:first-child{font-weight:700; color:var(--accent)}
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px
+    }
 
-  /* resources */
-  .res{display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:1rem}
-  .res .card p{margin-bottom:.4rem}
-  .res a{font-weight:600}
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px
+    }
 
-  /* bibtex */
-  .codebar{display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.6rem}
-  pre{margin:0; background:var(--slate); color:#e8ecf2; border-radius:10px; padding:1.1rem 1.25rem;
-    overflow-x:auto; font-family:var(--mono); font-size:.85rem; line-height:1.6}
-  pre .k{color:#e7a9aa}
-  button.copy{font-family:var(--sans); font-size:.82rem; font-weight:600; color:var(--ink);
-    background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:.4rem .8rem; cursor:pointer}
-  button.copy:hover{border-color:var(--slate)}
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      text-wrap: balance;
+      letter-spacing: -.01em
+    }
 
-  footer{padding:2.2rem 0 3rem; color:var(--muted); font-size:.86rem; text-align:center}
-  footer a{color:var(--muted); text-decoration:underline}
+    /* hero */
+    header.hero {
+      padding: 4.5rem 0 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, #fbfbfc, var(--ground));
+    }
 
-  @media (max-width:640px){
-    body{font-size:16px}
-    header.hero{padding:3rem 0 2rem}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
-</style>
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1rem
+    }
+
+    h1.title {
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      line-height: 1.12;
+      margin: 0 auto;
+      max-width: 18ch
+    }
+
+    .authors {
+      margin: 1.4rem auto .25rem;
+      max-width: 44rem;
+      font-size: 1.08rem
+    }
+
+    .authors a {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .authors .sep {
+      color: var(--muted);
+      padding: 0 .15rem
+    }
+
+    .affil {
+      color: var(--muted);
+      font-size: .95rem;
+      margin: .1rem 0 0
+    }
+
+    .eq {
+      color: var(--muted);
+      font-size: .85rem;
+      margin: .55rem 0 0
+    }
+
+    sup.star {
+      color: var(--accent)
+    }
+
+    .authors sup {
+      font-size: .58em;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: .03em
+    }
+
+    .affils {
+      margin: .7rem auto 0;
+      max-width: 52rem;
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.55
+    }
+
+    .affils .inst {
+      display: block;
+      margin: .12rem 0
+    }
+
+    .affils sup {
+      color: var(--accent);
+      font-weight: 600;
+      padding-right: .15em
+    }
+
+    .notes {
+      margin: .8rem auto 0;
+      max-width: 52rem;
+      font-size: .82rem;
+      color: var(--muted)
+    }
+
+    .notes a {
+      color: var(--muted);
+      text-decoration: underline
+    }
+
+    .card ul {
+      margin: .1rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .card li {
+      margin: .32rem 0
+    }
+
+    .disc {
+      max-width: 46rem;
+      margin: 0 auto 1rem;
+      font-size: .82rem;
+      line-height: 1.6
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: center;
+      margin: 1.8rem 0 .4rem
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--sans);
+      font-size: .93rem;
+      font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--slate);
+      color: #fff;
+      background: var(--slate)
+    }
+
+    .btn:hover {
+      background: #1c2636;
+      text-decoration: none
+    }
+
+    .btn .ic {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex: none
+    }
+
+    .btn.soon {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--line);
+      cursor: default
+    }
+
+    .btn.soon:hover {
+      background: transparent
+    }
+
+    /* hero figure */
+    figure.fig {
+      margin: 2.6rem auto 0;
+      max-width: 58rem
+    }
+
+    figure.fig svg,
+    figure.fig img {
+      width: 100%;
+      height: auto;
+      display: block
+    }
+
+    figure.fig img {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff
+    }
+
+    figure.inline {
+      margin: 1.6rem 0 .3rem
+    }
+
+    figure.inline img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff
+    }
+
+    figure.inline figcaption {
+      font-size: .86rem;
+      color: var(--muted);
+      margin-top: .65rem;
+      text-wrap: balance
+    }
+
+    figcaption {
+      font-size: .86rem;
+      color: var(--muted);
+      margin-top: .7rem;
+      text-align: center;
+      text-wrap: balance
+    }
+
+    /* sections */
+    main {
+      padding: 1rem 0 1rem
+    }
+
+    section {
+      padding: 2.6rem 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    section:last-of-type {
+      border-bottom: 0
+    }
+
+    h2.sec {
+      font-size: 1.5rem;
+      margin: 0 0 1.1rem;
+      display: flex;
+      align-items: baseline;
+      gap: .6rem
+    }
+
+    h2.sec::before {
+      content: "";
+      width: .55rem;
+      height: 1.05rem;
+      background: var(--accent);
+      border-radius: 1px;
+      display: inline-block;
+      transform: translateY(1px)
+    }
+
+    p {
+      margin: 0 0 1rem;
+      max-width: 64ch
+    }
+
+    .lead {
+      font-size: 1.06rem
+    }
+
+    /* method cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1rem;
+      margin-top: .5rem
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.2rem 1.25rem
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin: .1rem 0 .5rem
+    }
+
+    .card p {
+      font-size: .95rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: none
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 .55rem
+    }
+
+    /* results table */
+    .tablewrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface)
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .95rem;
+      font-variant-numeric: tabular-nums
+    }
+
+    caption {
+      caption-side: bottom;
+      font-size: .84rem;
+      color: var(--muted);
+      text-align: left;
+      padding: .7rem 1rem
+    }
+
+    th,
+    td {
+      padding: .7rem 1.1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left
+    }
+
+    thead th {
+      font-family: var(--sans);
+      font-size: .78rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      background: #fafbfc
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0
+    }
+
+    thead th.grp {
+      text-align: center;
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line)
+    }
+
+    thead tr.sub th {
+      text-align: right
+    }
+
+    thead th .dir {
+      font-weight: 400;
+      color: #9aa3ad;
+      font-size: .9em
+    }
+
+    .gsep {
+      border-left: 1px solid var(--line)
+    }
+
+    td.best {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    tbody tr.ours {
+      background: var(--accent-weak)
+    }
+
+    tbody tr.ours td:first-child {
+      font-weight: 700;
+      color: var(--accent)
+    }
+
+    /* resources */
+    .res {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1rem
+    }
+
+    .res .card p {
+      margin-bottom: .4rem
+    }
+
+    .res a {
+      font-weight: 600
+    }
+
+    /* bibtex */
+    .codebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: .6rem
+    }
+
+    pre {
+      margin: 0;
+      background: var(--slate);
+      color: #e8ecf2;
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: .85rem;
+      line-height: 1.6
+    }
+
+    pre .k {
+      color: #e7a9aa
+    }
+
+    button.copy {
+      font-family: var(--sans);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: .4rem .8rem;
+      cursor: pointer
+    }
+
+    button.copy:hover {
+      border-color: var(--slate)
+    }
+
+    footer {
+      padding: 2.2rem 0 3rem;
+      color: var(--muted);
+      font-size: .86rem;
+      text-align: center
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: underline
+    }
+
+    @media (max-width:640px) {
+      body {
+        font-size: 16px
+      }
+
+      header.hero {
+        padding: 3rem 0 2rem
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">MICCAI 2026</p>
-    <h1 class="title">Anatomy-Grounded Synthetic Coronary Angiography for Geometry-Informed Multi-View Matching</h1>
-    <p class="authors">
-      <a href="https://inqlee0704.github.io/inkyulee/">In Kyu Lee</a><sup>1,2,*,&dagger;,&#9993;</sup><span class="sep">·</span><a href="https://soochem.github.io/">Sumin Seo</a><sup>1,3,4,*,&dagger;</sup><span class="sep">·</span>Jaesik Min<sup>1</sup>
-    </p>
-    <div class="affils">
-      <span class="inst"><sup>1</sup>Medipixel, Inc., Seoul, Republic of Korea</span>
-      <span class="inst"><sup>2</sup>University of California San Diego, La Jolla, USA</span>
-      <span class="inst"><sup>3</sup>Computational Health Center &amp; Helmholtz AI, Helmholtz Munich, Neuherberg, Germany</span>
-      <span class="inst"><sup>4</sup>Munich Center for Machine Learning (MCML), Munich, Germany</span>
-    </div>
-    <p class="notes">* Equal contribution &nbsp;&middot;&nbsp; &dagger; Work performed while affiliated with Medipixel, Inc. &nbsp;&middot;&nbsp; &#9993; Corresponding author</p>
-
-    <nav class="links" aria-label="Resources">
-      <span class="btn soon" aria-disabled="true">Paper · coming soon</span>
-      <a class="btn" href="https://github.com/medipixel/GIMM">
-        <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38v-1.3c-2.2.48-2.67-1.07-2.67-1.07-.36-.92-.88-1.16-.88-1.16-.72-.49.05-.48.05-.48.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.76-.2-3.6-.88-3.6-3.9 0-.86.3-1.57.82-2.12-.08-.2-.36-1.01.08-2.1 0 0 .67-.22 2.2.8a7.6 7.6 0 0 1 4 0c1.53-1.02 2.2-.8 2.2-.8.44 1.09.16 1.9.08 2.1.51.55.82 1.26.82 2.12 0 3.03-1.85 3.7-3.61 3.89.28.25.54.73.54 1.48v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
-        Code
-      </a>
-      <a class="btn" href="https://drive.google.com/drive/folders/1JXRTGlTbWIbb-hvGqmrZnPXJZs86otZr?usp=sharing">
-        <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 13h-13L8 1.5Zm0 3L4.6 10.3 8 12.2l3.4-1.9L8 4.5Z"/></svg>
-        Dataset
-      </a>
-      <a class="btn" href="#bibtex">
-        <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5h7L13 4.5V14a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 3 14V1.5Zm6.5 1v2.5H12L9.5 2.5ZM5 7h6v1H5V7Zm0 2.5h6v1H5v-1Z"/></svg>
-        BibTeX
-      </a>
-    </nav>
-
-    <figure class="fig">
-      <img src="figures/drr_pipeline.png" alt="DRR generation pipeline: a CCTA volume and its coronary vessels are combined into a vessel-boosted CCTA, then projected under simulated C-arm geometry into routine RCA and LCA angiographic views.">
-      <figcaption>Anatomy-grounded DRR generation: a CCTA volume and its coronary vessels are combined into a vessel-boosted CCTA, then projected under simulated C-arm geometry to render routine RCA and LCA angiographic views.</figcaption>
-    </figure>
-  </div>
-</header>
-
-<main class="wrap">
-  <section id="abstract">
-    <h2 class="sec">Abstract</h2>
-    <p class="lead">Reliable multi-view correspondence in coronary angiography is hard to supervise: real X-ray angiograms have no dense ground-truth matches. We generate <strong>anatomy-grounded synthetic angiograms</strong> from coronary CT angiography (CCTA) volumes and their vessel masks using a physically grounded DRR (digitally reconstructed radiograph) pipeline. Because every frame is projected from known 3D geometry, each image pair comes with <strong>dense 3D-to-2D correspondence labels at no manual-annotation cost</strong>. We simulate routine clinical C-arm views for the right and left coronary trees, yielding <strong>26,205 multi-view image pairs</strong> split by patient. On this data we train <strong>GIMM</strong>, a Geometry-Informed Matching Module that adds two priors to a coarse-to-fine matcher: <strong>view-class conditioning</strong> via FiLM and <strong>epipolar gating</strong> at the fine stage.</p>
-  </section>
-
-  <section id="method">
-    <h2 class="sec">Method</h2>
-    <div class="cards">
-      <div class="card">
-        <p class="kicker">Data</p>
-        <h3>Physically grounded DRR pipeline</h3>
-        <ul>
-          <li>CCTA volumes and coronary masks projected under simulated C-arm geometry.</li>
-          <li>Projecting the 3D centerlines gives exact 2D correspondences and 3D positions for every match.</li>
-          <li>Dense supervision with no manual annotation.</li>
-          <li>26,205 multi-view pairs across the RCA and LCA trees, split by patient.</li>
-        </ul>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">MICCAI 2026</p>
+      <h1 class="title">Anatomy-Grounded Synthetic Coronary Angiography for Geometry-Informed Multi-View Matching</h1>
+      <p class="authors">
+        <a href="https://inqlee0704.github.io/inkyulee/">In Kyu Lee</a><sup>1,2,*,&dagger;,&#9993;</sup><span
+          class="sep">·</span><a href="https://soochem.github.io/">Sumin Seo</a><sup>1*,</sup><span
+          class="sep">·</span>Jaesik Min<sup>1</sup>
+      </p>
+      <div class="affils">
+        <span class="inst"><sup>1</sup>Medipixel, Inc., Seoul, Republic of Korea</span>
+        <span class="inst"><sup>2</sup>University of California San Diego, La Jolla, USA</span>
       </div>
-      <div class="card">
-        <p class="kicker">Model</p>
-        <h3>GIMM: geometry-informed matching</h3>
-        <ul>
-          <li>Coarse-to-fine (LoFTR / QuadTree) matching backbone.</li>
-          <li>FiLM conditioning on the clinical view class.</li>
-          <li>Fine-stage epipolar gating that suppresses geometrically implausible matches.</li>
-        </ul>
+      <p class="notes">* Equal contribution &nbsp;&middot;&nbsp; &dagger; Work performed while affiliated with
+        Medipixel, Inc. &nbsp;&middot;&nbsp; &#9993; Corresponding author</p>
+
+      <nav class="links" aria-label="Resources">
+        <span class="btn soon" aria-disabled="true">Paper · coming soon</span>
+        <a class="btn" href="https://github.com/medipixel/GIMM">
+          <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 .2a8 8 0 0 0-2.5 15.6c.4.07.55-.17.55-.38v-1.3c-2.2.48-2.67-1.07-2.67-1.07-.36-.92-.88-1.16-.88-1.16-.72-.49.05-.48.05-.48.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.76-.2-3.6-.88-3.6-3.9 0-.86.3-1.57.82-2.12-.08-.2-.36-1.01.08-2.1 0 0 .67-.22 2.2.8a7.6 7.6 0 0 1 4 0c1.53-1.02 2.2-.8 2.2-.8.44 1.09.16 1.9.08 2.1.51.55.82 1.26.82 2.12 0 3.03-1.85 3.7-3.61 3.89.28.25.54.73.54 1.48v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z" />
+          </svg>
+          Code
+        </a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1JXRTGlTbWIbb-hvGqmrZnPXJZs86otZr?usp=sharing">
+          <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.5 14.5 13h-13L8 1.5Zm0 3L4.6 10.3 8 12.2l3.4-1.9L8 4.5Z" />
+          </svg>
+          Dataset
+        </a>
+        <a class="btn" href="#bibtex">
+          <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M3 1.5h7L13 4.5V14a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 3 14V1.5Zm6.5 1v2.5H12L9.5 2.5ZM5 7h6v1H5V7Zm0 2.5h6v1H5v-1Z" />
+          </svg>
+          BibTeX
+        </a>
+      </nav>
+
+      <figure class="fig">
+        <img src="figures/drr_pipeline.png"
+          alt="DRR generation pipeline: a CCTA volume and its coronary vessels are combined into a vessel-boosted CCTA, then projected under simulated C-arm geometry into routine RCA and LCA angiographic views.">
+        <figcaption>Anatomy-grounded DRR generation: a CCTA volume and its coronary vessels are combined into a
+          vessel-boosted CCTA, then projected under simulated C-arm geometry to render routine RCA and LCA angiographic
+          views.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="abstract">
+      <h2 class="sec">Abstract</h2>
+      <p class="lead">Reliable multi-view correspondence in coronary angiography is hard to supervise: real X-ray
+        angiograms have no dense ground-truth matches. We generate <strong>anatomy-grounded synthetic
+          angiograms</strong> from coronary CT angiography (CCTA) volumes and their vessel masks using a physically
+        grounded DRR (digitally reconstructed radiograph) pipeline. Because every frame is projected from known 3D
+        geometry, each image pair comes with <strong>dense 3D-to-2D correspondence labels at no manual-annotation
+          cost</strong>. We simulate routine clinical C-arm views for the right and left coronary trees, yielding
+        <strong>26,205 multi-view image pairs</strong> split by patient. On this data we train <strong>GIMM</strong>, a
+        Geometry-Informed Matching Module that adds two priors to a coarse-to-fine matcher: <strong>view-class
+          conditioning</strong> via FiLM and <strong>epipolar gating</strong> at the fine stage.
+      </p>
+    </section>
+
+    <section id="method">
+      <h2 class="sec">Method</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="kicker">Data</p>
+          <h3>Physically grounded DRR pipeline</h3>
+          <ul>
+            <li>CCTA volumes and coronary masks projected under simulated C-arm geometry.</li>
+            <li>Projecting the 3D centerlines gives exact 2D correspondences and 3D positions for every match.</li>
+            <li>Dense supervision with no manual annotation.</li>
+            <li>26,205 multi-view pairs across the RCA and LCA trees, split by patient.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="kicker">Model</p>
+          <h3>GIMM: geometry-informed matching</h3>
+          <ul>
+            <li>Coarse-to-fine (LoFTR / QuadTree) matching backbone.</li>
+            <li>FiLM conditioning on the clinical view class.</li>
+            <li>Fine-stage epipolar gating that suppresses geometrically implausible matches.</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <figure class="inline">
-      <img src="figures/architecture.png" alt="GIMM architecture: a CNN extracts coarse and fine features from the two input views; a view-category embedding feeds an MLP that produces FiLM parameters modulating the coarse features before self- and cross-attention and coarse matching; the fine stage applies a Transformer with epipolar gating (a weighted 8-point fundamental-matrix estimate) before the final matches.">
-      <figcaption><strong>GIMM architecture.</strong> A view-category embedding drives FiLM modulation of the coarse features; the fine stage adds a Transformer with epipolar gating, a weighted 8-point fundamental-matrix estimate that suppresses off-epipolar matches.</figcaption>
-    </figure>
-  </section>
+      <figure class="inline">
+        <img src="figures/architecture.png"
+          alt="GIMM architecture: a CNN extracts coarse and fine features from the two input views; a view-category embedding feeds an MLP that produces FiLM parameters modulating the coarse features before self- and cross-attention and coarse matching; the fine stage applies a Transformer with epipolar gating (a weighted 8-point fundamental-matrix estimate) before the final matches.">
+        <figcaption><strong>GIMM architecture.</strong> A view-category embedding drives FiLM modulation of the coarse
+          features; the fine stage adds a Transformer with epipolar gating, a weighted 8-point fundamental-matrix
+          estimate that suppresses off-epipolar matches.</figcaption>
+      </figure>
+    </section>
 
-  <section id="results">
-    <h2 class="sec">Results</h2>
-    <p>Because the synthetic data carries dense known geometry, correspondence error is measured directly in 2D pixels and 3D millimeters. GIMM achieves the lowest error across every top-K budget, ahead of LoFTR, QuadTree, and ASpanFormer.</p>
-    <figure class="inline">
-      <img src="figures/topk_ablation.png" alt="Two line plots of distance error versus the number of retained matches (top-K = 3, 5, 10, 20, 40), comparing LoFTR, QuadTree, ASpanFormer, and GIMM. Left: 2D distance error in pixels. Right: 3D distance error in millimeters. GIMM has the lowest error at every top-K in both plots.">
-      <figcaption><strong>Top-K ablation.</strong> 2D (left) and 3D (right) distance error vs. the number of retained matches; GIMM (red) stays lowest across all budgets.</figcaption>
-    </figure>
-    <p>Compared against correspondence baselines on the synthetic DRR test set (top-K = 20) and on real coronary angiography, GIMM leads on 2D / 3D accuracy and on real-data landmark F1:</p>
-    <div class="tablewrap">
-      <table>
-        <caption>Correspondence accuracy on synthetic DRR (top-K = 20) and real coronary angiography. Lower is better for distances (&darr;), higher for precision and F1 (&uarr;); best per column in <strong>bold</strong>.</caption>
-        <thead>
-          <tr>
-            <th scope="col" rowspan="2">Method</th>
-            <th class="grp" colspan="3" scope="colgroup">Synthetic (2D)</th>
-            <th class="grp gsep" colspan="1" scope="colgroup">Synthetic (3D)</th>
-            <th class="grp gsep" colspan="2" scope="colgroup">Real</th>
-          </tr>
-          <tr class="sub">
-            <th scope="col">Dist. (px) <span class="dir">&darr;</span></th>
-            <th scope="col">Prec@3px <span class="dir">&uarr;</span></th>
-            <th scope="col">Prec@5px <span class="dir">&uarr;</span></th>
-            <th scope="col" class="gsep">Dist. (mm) <span class="dir">&darr;</span></th>
-            <th scope="col" class="gsep">F1@5px <span class="dir">&uarr;</span></th>
-            <th scope="col">F1@10px <span class="dir">&uarr;</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>SuperGlue</td><td>7.249</td><td>0.425</td><td>0.691</td><td class="gsep">4.251</td><td class="gsep">0.151</td><td>0.273</td></tr>
-          <tr><td>ASpanFormer</td><td>5.678</td><td>0.515</td><td class="best">0.878</td><td class="gsep">1.478</td><td class="gsep">0.149</td><td>0.272</td></tr>
-          <tr><td>LoFTR</td><td>5.394</td><td>0.505</td><td>0.772</td><td class="gsep">1.395</td><td class="gsep">0.170</td><td>0.300</td></tr>
-          <tr><td>QuadTree</td><td>5.102</td><td>0.536</td><td>0.795</td><td class="gsep">1.238</td><td class="gsep">0.168</td><td>0.308</td></tr>
-          <tr class="ours"><td>Ours (GIMM)</td><td class="best">4.738</td><td class="best">0.547</td><td>0.813</td><td class="gsep best">1.171</td><td class="gsep best">0.175</td><td class="best">0.332</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <section id="results">
+      <h2 class="sec">Results</h2>
+      <p>Because the synthetic data carries dense known geometry, correspondence error is measured directly in 2D pixels
+        and 3D millimeters. GIMM achieves the lowest error across every top-K budget, ahead of LoFTR, QuadTree, and
+        ASpanFormer.</p>
+      <figure class="inline">
+        <img src="figures/topk_ablation.png"
+          alt="Two line plots of distance error versus the number of retained matches (top-K = 3, 5, 10, 20, 40), comparing LoFTR, QuadTree, ASpanFormer, and GIMM. Left: 2D distance error in pixels. Right: 3D distance error in millimeters. GIMM has the lowest error at every top-K in both plots.">
+        <figcaption><strong>Top-K ablation.</strong> 2D (left) and 3D (right) distance error vs. the number of retained
+          matches; GIMM (red) stays lowest across all budgets.</figcaption>
+      </figure>
+      <p>Compared against correspondence baselines on the synthetic DRR test set (top-K = 20) and on real coronary
+        angiography, GIMM leads on 2D / 3D accuracy and on real-data landmark F1:</p>
+      <div class="tablewrap">
+        <table>
+          <caption>Correspondence accuracy on synthetic DRR (top-K = 20) and real coronary angiography. Lower is better
+            for distances (&darr;), higher for precision and F1 (&uarr;); best per column in <strong>bold</strong>.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Method</th>
+              <th class="grp" colspan="3" scope="colgroup">Synthetic (2D)</th>
+              <th class="grp gsep" colspan="1" scope="colgroup">Synthetic (3D)</th>
+              <th class="grp gsep" colspan="2" scope="colgroup">Real</th>
+            </tr>
+            <tr class="sub">
+              <th scope="col">Dist. (px) <span class="dir">&darr;</span></th>
+              <th scope="col">Prec@3px <span class="dir">&uarr;</span></th>
+              <th scope="col">Prec@5px <span class="dir">&uarr;</span></th>
+              <th scope="col" class="gsep">Dist. (mm) <span class="dir">&darr;</span></th>
+              <th scope="col" class="gsep">F1@5px <span class="dir">&uarr;</span></th>
+              <th scope="col">F1@10px <span class="dir">&uarr;</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SuperGlue</td>
+              <td>7.249</td>
+              <td>0.425</td>
+              <td>0.691</td>
+              <td class="gsep">4.251</td>
+              <td class="gsep">0.151</td>
+              <td>0.273</td>
+            </tr>
+            <tr>
+              <td>ASpanFormer</td>
+              <td>5.678</td>
+              <td>0.515</td>
+              <td class="best">0.878</td>
+              <td class="gsep">1.478</td>
+              <td class="gsep">0.149</td>
+              <td>0.272</td>
+            </tr>
+            <tr>
+              <td>LoFTR</td>
+              <td>5.394</td>
+              <td>0.505</td>
+              <td>0.772</td>
+              <td class="gsep">1.395</td>
+              <td class="gsep">0.170</td>
+              <td>0.300</td>
+            </tr>
+            <tr>
+              <td>QuadTree</td>
+              <td>5.102</td>
+              <td>0.536</td>
+              <td>0.795</td>
+              <td class="gsep">1.238</td>
+              <td class="gsep">0.168</td>
+              <td>0.308</td>
+            </tr>
+            <tr class="ours">
+              <td>Ours (GIMM)</td>
+              <td class="best">4.738</td>
+              <td class="best">0.547</td>
+              <td>0.813</td>
+              <td class="gsep best">1.171</td>
+              <td class="gsep best">0.175</td>
+              <td class="best">0.332</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section id="bibtex">
-    <h2 class="sec">BibTeX</h2>
-    <div class="codebar">
-      <span style="color:var(--muted);font-size:.9rem">Cite this work</span>
-      <button class="copy" type="button" onclick="(function(b){navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('bib').innerText).then(function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1400)})})(this)">Copy</button>
-    </div>
-<pre id="bib"><span class="k">@inproceedings</span>{gimm_miccai2026,
+    <section id="bibtex">
+      <h2 class="sec">BibTeX</h2>
+      <div class="codebar">
+        <span style="color:var(--muted);font-size:.9rem">Cite this work</span>
+        <button class="copy" type="button"
+          onclick="(function(b){navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('bib').innerText).then(function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1400)})})(this)">Copy</button>
+      </div>
+      <pre id="bib"><span class="k">@inproceedings</span>{gimm_miccai2026,
   title     = {Anatomy-Grounded Synthetic Coronary Angiography for
                Geometry-Informed Multi-View Matching},
   author    = {Lee, In Kyu and Seo, Sumin and Min, Jaesik},
@@ -252,11 +725,13 @@
                Intervention (MICCAI)},
   year      = {2026}
 }</pre>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer class="wrap">
-  <p>&copy; 2026 Medipixel · Code under Apache-2.0 · <a href="https://github.com/medipixel/GIMM">github.com/medipixel/GIMM</a></p>
-</footer>
+  <footer class="wrap">
+    <p>&copy; 2026 Medipixel · Code under Apache-2.0 · <a
+        href="https://github.com/medipixel/GIMM">github.com/medipixel/GIMM</a></p>
+  </footer>
 </body>
+
 </html>
